@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Anny Promesse Ibyimana Mahoro — Mining Engineering student and creative media enthusiast based in Kigali, Rwanda.">
+  <title>Anny Promesse Ibyimana Mahoro | Portfolio</title>
+  <style>
+    :root {
+      --ink: #172b3a;
+      --muted: #647482;
+      --teal: #16877d;
+      --teal-dark: #0e625c;
+      --cream: #f7f8f5;
+      --paper: #ffffff;
+      --line: #e2e9e7;
+      --soft: #eaf4f1;
+      --gold: #d8ad66;
+      --shadow: 0 18px 50px rgba(23,43,58,.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(247,248,245,.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226,233,231,.85);
+    }
+    .nav-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.04rem; }
+    .brand span { color: var(--teal); }
+    .nav-links { display: flex; gap: 25px; align-items: center; color: var(--muted); font-size: .9rem; }
+    .nav-links a:hover { color: var(--teal-dark); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 18px; border-radius: 999px; background: var(--teal);
+      color: white; font-weight: 700; font-size: .9rem; border: 1px solid var(--teal);
+      transition: .2s ease;
+    }
+    .nav-cta:hover, .button:hover { background: var(--teal-dark); transform: translateY(-1px); }
+    .button.secondary { color: var(--ink); background: transparent; border-color: #cbd8d5; }
+    .button.secondary:hover { background: white; border-color: var(--teal); }
+    .hero { padding: 88px 0 76px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 60px; align-items: center; }
+    .eyebrow { color: var(--teal); text-transform: uppercase; letter-spacing: .16em; font-weight: 800; font-size: .72rem; }
+    h1 { font-size: clamp(2.8rem, 6vw, 5.25rem); line-height: 1.02; letter-spacing: -.065em; margin: 18px 0 22px; max-width: 760px; }
+    h1 em { color: var(--teal); font-style: normal; }
+    .intro { color: var(--muted); font-size: 1.1rem; max-width: 620px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .hero-note { margin-top: 26px; color: var(--muted); font-size: .85rem; }
+    .hero-card {
+      position: relative; padding: 34px; min-height: 365px; border-radius: 28px;
+      color: white; background: linear-gradient(145deg, #18394a, #126f68);
+      box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .hero-card:before, .hero-card:after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; }
+    .hero-card:before { width: 230px; height: 230px; right: -65px; top: -70px; }
+    .hero-card:after { width: 150px; height: 150px; right: -25px; top: -30px; }
+    .monogram { font-size: 5.5rem; line-height: 1; font-weight: 800; letter-spacing: -.1em; color: rgba(255,255,255,.92); }
+    .card-caption { position: relative; z-index: 1; }
+    .card-caption strong { display: block; font-size: 1.2rem; }
+    .card-caption span { color: rgba(255,255,255,.72); font-size: .9rem; }
+    .card-index { color: #b9e7dd; letter-spacing: .16em; font-size: .72rem; font-weight: 800; }
+    section { padding: 76px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 30px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.05em; line-height: 1.1; margin-top: 9px; }
+    .section-head p { max-width: 430px; color: var(--muted); font-size: .95rem; }
+    .about-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 50px; align-items: start; }
+    .about-aside { background: var(--soft); border-radius: 22px; padding: 28px; }
+    .about-aside .big { font-size: 2.4rem; font-weight: 800; letter-spacing: -.06em; color: var(--teal-dark); }
+    .about-aside p { color: var(--muted); font-size: .9rem; }
+    .about-copy p { color: var(--muted); margin-bottom: 15px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .pill { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; color: #45606a; font-size: .8rem; background: white; }
+    .surface { background: white; }
+    .timeline { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .item { padding: 24px 25px; background: white; border: 1px solid var(--line); border-radius: 18px; }
+    .item .date { color: var(--teal); font-weight: 800; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+    .item h3 { font-size: 1.13rem; margin: 8px 0 4px; }
+    .item .sub { color: var(--muted); font-size: .9rem; }
+    .item p { color: var(--muted); font-size: .9rem; margin-top: 12px; }
+    .education-list { display: grid; gap: 0; }
+    .edu-row { display: grid; grid-template-columns: 155px 1fr; gap: 25px; padding: 19px 0; border-bottom: 1px solid var(--line); }
+    .edu-row:last-child { border-bottom: 0; }
+    .edu-year { color: var(--teal); font-size: .84rem; font-weight: 800; }
+    .edu-row h3 { font-size: 1rem; }
+    .edu-row p { color: var(--muted); font-size: .9rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .skill-card { background: white; border: 1px solid var(--line); padding: 22px; border-radius: 18px; min-height: 180px; }
+    .skill-icon { width: 38px; height: 38px; border-radius: 12px; background: var(--soft); color: var(--teal-dark); display: grid; place-items: center; font-weight: 800; margin-bottom: 17px; }
+    .skill-card h3 { font-size: 1rem; margin-bottom: 8px; }
+    .skill-card p { color: var(--muted); font-size: .85rem; }
+    .project { background: linear-gradient(135deg, #18394a, #126f68); color: white; border-radius: 24px; padding: 34px; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; }
+    .project .eyebrow { color: #a9e2d6; }
+    .project h3 { font-size: 1.55rem; letter-spacing: -.03em; margin: 9px 0; }
+    .project p { color: rgba(255,255,255,.78); max-width: 690px; }
+    .project-mark { width: 92px; height: 92px; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; display: grid; place-items: center; font-size: 2rem; color: #b9e7dd; }
+    .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .cert { background: white; border: 1px solid var(--line); padding: 17px 19px; border-radius: 14px; font-weight: 650; font-size: .92rem; }
+    .interests { display: flex; flex-wrap: wrap; gap: 10px; }
+    .interest { background: white; border: 1px solid var(--line); padding: 12px 16px; border-radius: 12px; color: #526570; font-size: .9rem; }
+    .contact { background: #172b3a; color: white; padding: 70px 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: center; }
+    .contact h2 { font-size: clamp(2.2rem, 4vw, 3.5rem); letter-spacing: -.05em; line-height: 1.05; margin: 12px 0 18px; }
+    .contact p { color: rgba(255,255,255,.68); }
+    .contact-links { display: grid; gap: 13px; }
+    .contact-link { padding: 17px 19px; border: 1px solid rgba(255,255,255,.17); border-radius: 14px; }
+    .contact-link small { display: block; color: #a9e2d6; text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; font-weight: 800; }
+    .contact-link span { overflow-wrap: anywhere; }
+    footer { padding: 22px 0; color: var(--muted); font-size: .8rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 20px; }
+    @media (max-width: 850px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-card { min-height: 260px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .section-head { display: block; }
+      .section-head p { margin-top: 13px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      .nav-inner { min-height: 65px; }
+      .nav-links { display: none; }
+      .hero { padding: 62px 0 55px; }
+      section { padding: 58px 0; }
+      .timeline, .cert-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .skill-card { padding: 16px; min-height: 170px; }
+      .edu-row { grid-template-columns: 1fr; gap: 4px; }
+      .project { grid-template-columns: 1fr; padding: 26px; }
+      .project-mark { display: none; }
+      footer .wrap { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home">ANNY<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a><a href="#experience">Experience</a>
+        <a href="#education">Education</a><a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+      </div>
+      <a class="nav-cta" href="#contact">Contact me</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Personal portfolio · Kigali, Rwanda</div>
+        <h1>Curious mind.<br><em>Creative energy.</em><br>Practical ambition.</h1>
+        <p class="intro">I’m Anny Promesse Ibyimana Mahoro, a Mining Engineering student with interests in creative media, innovation, communication and practical problem-solving.</p>
+        <div class="hero-actions">
+          <a class="button" href="#projects">Explore my work</a>
+          <a class="button secondary" href="mailto:anniepromesse7@gmail.com">Get in touch</a>
+        </div>
+        <p class="hero-note">Mining Engineering · Creative Media · Project Support</p>
+      </div>
+      <aside class="hero-card" aria-label="Portfolio introduction">
+        <div class="card-index">A LITTLE ABOUT ME / 01</div>
+        <div class="monogram">AP.</div>
+        <div class="card-caption">
+          <strong>Anny Promesse</strong>
+          <span>Student · Creator · Lifelong learner</span>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">01 / About</div><h2>A little about<br>my journey.</h2></div>
+          <p>A blend of technical learning, hands-on experience and creative interests.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-aside">
+            <div class="big">Kigali<br>Rwanda</div>
+            <p>Currently studying Mining Engineering at the University of Rwanda.</p>
+          </div>
+          <div class="about-copy">
+            <p>I am pursuing a Bachelor’s degree in Mining Engineering at the University of Rwanda. My academic foundation is in Mathematics, Physics and Computer Science, which has shaped my interest in technical subjects and structured problem-solving.</p>
+            <p>My experience includes an engagement at UNiPOD Rwanda, work at POD CAFE and a teacher-assistant role at IEE Rwanda. Alongside my studies, I enjoy photography, videography, content creation, graphic design and exploring new ideas.</p>
+            <p>I value learning through experience, working with others and using creativity to contribute to practical projects.</p>
+            <div class="pill-row">
+              <span class="pill">Innovation</span><span class="pill">Communication</span>
+              <span class="pill">Creative media</span><span class="pill">Project planning</span>
+              <span class="pill">Youth empowerment</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface" id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">02 / Experience</div><h2>Where I’ve<br>gained experience.</h2></div>
+          <p>Work and practical exposure that have contributed to my personal and professional development.</p>
+        </div>
+        <div class="timeline">
+          <article class="item">
+            <div class="date">February 2025 – Present</div>
+            <h3>UNiPOD Rwanda</h3>
+            <div class="sub">Professional engagement</div>
+            <p>Practical exposure in an innovation and making environment.</p>
+          </article>
+          <article class="item">
+            <div class="date">June 2024 – January 2025</div>
+            <h3>POD CAFE</h3>
+            <div class="sub">Work experience</div>
+            <p>Workplace experience in a café environment, alongside developing service and barista skills.</p>
+          </article>
+          <article class="item">
+            <div class="date">January 2024 – May 2024</div>
+            <h3>IEE Rwanda</h3>
+            <div class="sub">Teacher Assistant</div>
+            <p>Supported a learning environment while building communication and organizational skills.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">03 / Education</div><h2>My academic<br>background.</h2></div>
+          <p>A foundation in science and technology, currently developing through engineering studies.</p>
+        </div>
+        <div class="education-list">
+          <div class="edu-row"><div class="edu-year">2024 – Present</div><div><h3>University of Rwanda</h3><p>Bachelor’s degree studies in Mining Engineering</p></div></div>
+          <div class="edu-row"><div class="edu-year">2020 – 2023</div><div><h3>Ecole des Sciences Byimana</h3><p>Advanced Level — Mathematics, Physics and Computer Science</p></div></div>
+          <div class="edu-row"><div class="edu-year">2017 – 2019</div><div><h3>FAWE Girls’ School</h3><p>Ordinary Level Certificate</p></div></div>
+          <div class="edu-row"><div class="edu-year">2011 – 2016</div><div><h3>Ecole Le Petit Prince</h3><p>Primary Leaving Certificate</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface" id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">04 / Skills</div><h2>What I bring<br>to a team.</h2></div>
+          <p>A growing mix of organizational, communication and creative capabilities.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card"><div class="skill-icon">01</div><h3>Planning &amp; organization</h3><p>Project planning, time management and task coordination.</p></article>
+          <article class="skill-card"><div class="skill-icon">02</div><h3>Communication</h3><p>Communication, marketing awareness and interpersonal skills.</p></article>
+          <article class="skill-card"><div class="skill-icon">03</div><h3>Creative media</h3><p>Video editing, media file management and social media.</p></article>
+          <article class="skill-card"><div class="skill-icon">04</div><h3>Digital tools</h3><p>DaVinci Resolve, CapCut, Canva, Google Workspace and Microsoft tools.</p></article>
+        </div>
+        <div style="margin-top:28px">
+          <div class="eyebrow" style="margin-bottom:12px">Languages</div>
+          <div class="pill-row"><span class="pill">Kinyarwanda — Native</span><span class="pill">English — Expert</span><span class="pill">French — Beginner</span><span class="pill">Chinese — Beginner</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">05 / Projects &amp; interests</div><h2>Ideas I’m<br>interested in.</h2></div>
+          <p>Selected interests and a project concept that reflects my curiosity about innovation and sustainability.</p>
+        </div>
+        <article class="project">
+          <div>
+            <div class="eyebrow">Project concept · Sustainability</div>
+            <h3>Recycled-paper soft whiteboard</h3>
+            <p>A concept to collect used paper across a campus and reuse it to create a soft whiteboard. The idea explores responsible material reuse and practical ways to support a more sustainable campus environment. This is a project concept, not a claim of completed implementation.</p>
+          </div>
+          <div class="project-mark" aria-hidden="true">↗</div>
+        </article>
+        <div style="margin-top:36px">
+          <div class="eyebrow" style="margin-bottom:14px">Other interests</div>
+          <div class="interests">
+            <span class="interest">Photography &amp; videography</span><span class="interest">Content creation</span>
+            <span class="interest">Graphic design</span><span class="interest">Youth empowerment</span>
+            <span class="interest">Event decoration</span><span class="interest">Coffee catering</span>
+            <span class="interest">Travelling</span><span class="interest">Exploring new things</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface" id="certificates">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">06 / Certificates</div><h2>Learning and<br>recognition.</h2></div>
+          <p>Certificates listed in my CV.</p>
+        </div>
+        <div class="cert-grid">
+          <div class="cert">IEE Rwanda Certificate</div>
+          <div class="cert">Institution of Engineering Rwanda Certificate</div>
+          <div class="cert">Chinese Language Certificate of Honor</div>
+          <div class="cert">Barista Certificate</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="eyebrow" style="color:#a9e2d6">07 / Contact</div>
+          <h2>Let’s connect<br>and create impact.</h2>
+          <p>For opportunities, collaboration or a conversation, feel free to reach out.</p>
+        </div>
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:anniepromesse7@gmail.com"><small>Email</small><span>anniepromesse7@gmail.com</span></a>
+          <a class="contact-link" href="tel:+250787796778"><small>Phone</small><span>+250 787 796 778</span></a>
+          <div class="contact-link"><small>Location</small><span>Kigali, Rwanda</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© <span id="year"></span> Anny Promesse Ibyimana Mahoro</span><span>Personal portfolio · Kigali, Rwanda</span></div></footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
